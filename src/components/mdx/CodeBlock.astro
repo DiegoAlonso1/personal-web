@@ -1,0 +1,19 @@
+---
+interface Props {
+  language?: string;
+  filename?: string;
+}
+
+const { language, filename } = Astro.props;
+---
+
+<div class="relative">
+  {filename && (
+    <div class="absolute top-0 right-0 px-4 py-2 rounded-tr-lg rounded-bl-lg text-xs font-mono bg-gray-800 text-gray-200">
+      {filename}
+    </div>
+  )}
+  <div class="mt-4">
+    <slot />
+  </div>
+</div>

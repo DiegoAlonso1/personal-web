@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Skills from '../components/Skills.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+
+const description = "Diego Alonso Olivera - Ingeniero de Software especializado en desarrollo fullstack con experiencia en tecnologías modernas como React, Vue.js, .NET y Spring Boot.";
+---
+
+<Layout title="Diego Alonso Olivera - Portafolio" description={description}>
+  <Hero />
+  <Skills />
+  <Projects />
+  <Contact />
+</Layout>

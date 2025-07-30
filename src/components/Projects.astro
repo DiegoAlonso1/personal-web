@@ -1,0 +1,66 @@
+---
+const projects = [
+  {
+    title: 'PeruStars',
+    year: '2023',
+    description: 'Aplicación multiplataforma (web/móvil) para artistas peruanos desarrollada en equipo con metodología ágil usando Scrum y Kanban. Implementé funcionalidades fullstack usando arquitectura hexagonal y DDD en tres stacks: ASP.NET/Vue.js, Spring Boot/Angular y ASP.NET/Flutter.',
+    tags: ['ASP.NET', 'Vue.js', 'Spring Boot', 'Angular', 'Flutter', 'MySQL', 'DDD', 'Azure', 'Firebase'],
+    image: '/projects/Project_PeruStars.png'
+  },
+  {
+    title: 'LegalAI',
+    year: '2023 - 2024',
+    description: 'Aplicación web para detección de cláusulas abusivas en contratos peruanos. Desarrollé frontend en React con MUI y backend en FastAPI con DDD, integrando APIs de OpenAI para análisis de texto legal y MySQL para persistencia de datos.',
+    tags: ['React', 'MUI', 'FastAPI', 'OpenAI', 'Fine Tuning', 'Embeddings', 'MySQL', 'DDD', 'Azure', 'Firebase'],
+    image: '/projects/Project_LegalAI.png'
+  },
+  {
+    title: 'App Generator AI',
+    year: '2024',
+    description: 'Sistema de automatización en Make para generar código C# y Java usando Llama 3.2. Implementé técnicas avanzadas de ingeniería de prompts para optimizar la generación de código en aplicaciones web.',
+    tags: ['Make', 'C#', 'Java', 'Llama 3.2', 'AI'],
+    image: '/projects/Project_AppGenerator.png'
+  }
+];
+---
+
+<section id="projects" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl text-center mb-16">
+      Proyectos Destacados
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        projects.map((project) => (
+          <article class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+            <img
+              src={project.image}
+              alt={project.title}
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                  {project.title}
+                </h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">
+                  {project.year}
+                </span>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 mb-4">
+                {project.description}
+              </p>
+              <div class="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span class="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

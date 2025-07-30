@@ -1,0 +1,82 @@
+---
+import CourseLayout from '../../../../layouts/CourseLayout.astro';
+// import mindfulnessCourse from '../../../../data/courses/personal-development/mindfulness-course.json';
+import introductionToPersonalGrowthCourse from '../../../../data/courses/personal-development/introduction-to-personal-growth-course.json';
+import BackButton from '../../../../components/courses/BackButton.astro';
+
+export function getStaticPaths() {
+  // Por ahora solo tenemos un curso, pero esto se expandirá
+  return [
+    {
+      params: { 
+        category: 'personal-development',
+        // courseId: 'mindfulness-course'
+        courseId: 'introduction-to-personal-growth'
+      },
+    //   props: { course: mindfulnessCourse }
+    props: { course: introductionToPersonalGrowthCourse }
+    }
+  ];
+}
+
+const { course } = Astro.props;
+---
+
+<CourseLayout
+  title={`${course.title} - Diego Alonso Olivera`}
+  description={course.description}
+  course={course}
+>
+  <BackButton 
+    href="/courses" 
+    label="Volver a todos los cursos" 
+  />
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+    <img
+      src={course.coverImage || "/placeholder.svg"}
+      alt={course.title}
+      class="w-full h-64 object-cover"
+    />
+    <div class="p-8">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+        {course.title}
+      </h1>
+      <p class="text-gray-600 dark:text-gray-300 mb-8">
+        {course.description}
+      </p>
+      
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+        Contenido del curso
+      </h2>
+      <div class="space-y-4">
+        {course.chapters.map((chapter: any) => (
+          <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <div class="flex items-center">
+              <span class="w-8 h-8 flex items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 mr-4">
+                {chapter.order}
+              </span>
+              <div>
+                <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                  {chapter.title}
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                  {chapter.duration}
+                </p>
+              </div>
+            </div>
+            <a
+              
+              href={chapter.active ? `/courses/${course.category}/${course.id}/${chapter.id}` : '#'}
+              class={`inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md  focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-indigo-500 text-indigo-600 dark:text-indigo-400 ${chapter.active ? "hover:bg-indigo-50 dark:hover:bg-indigo-900" : "opacity-50 cursor-not-allowed"}`}
+                
+              {...(chapter.active ? {} : { disabled: true })}
+            >
+              {chapter.active ?  "Ver capítulo" : "Próximamente" }
+              {/* Ver capítulo */}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</CourseLayout>

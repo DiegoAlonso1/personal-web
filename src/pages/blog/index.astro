@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+
+const posts = await getCollection('blog', ({ data }: any) => {
+  return import.meta.env.PROD ? !data.draft : true;
+});
+
+console.log(posts)
+
+const sortedPosts = posts.sort((a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featuredPosts = sortedPosts.filter((post: any) => post.data.featured);
+---
+
+<Layout 
+  title="Blog - Diego Alonso Olivera"
+  description="Artículos sobre desarrollo de software, tecnología y desarrollo personal"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 pt-16">
+    <div class="py-12">
+      <!-- {featuredPosts.length > 0 && (
+        <section class="mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">
+            Posts Destacados
+          </h2>
+          <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {featuredPosts.map((post: any) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        </section>
+      )} -->
+
+      <section>
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8">
+          Todos los Posts
+        </h2>
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {sortedPosts.map((post: any) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>

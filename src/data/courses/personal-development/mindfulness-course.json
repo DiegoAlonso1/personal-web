@@ -1,0 +1,38 @@
+{
+    "id": "mindfulness-course",
+    "title": "Mindfulness y Desarrollo Personal",
+    "description": "Aprende técnicas de mindfulness para mejorar tu desarrollo personal y profesional",
+    "chaptersCount": 3,
+    "thumbnailImage": "/courses/mindfulness/thumbnail.jpg",
+    "coverImage": "/courses/mindfulness/cover.jpg",
+    "category": "personal-development",
+    "chapters": [
+      {
+        "id": "introduction",
+        "title": "Introducción al Mindfulness",
+        "description": "Descubre los fundamentos del mindfulness y su importancia en el desarrollo personal",
+        "duration": "15:30",
+        "videoUrl": "https://www.youtube.com/embed/Ncoq7YN_K4w?si=1jbYR5bPbxbww4fz",
+        "transcript": "En este capítulo introductorio, exploraremos los conceptos básicos del mindfulness...",
+        "order": 1
+      },
+      {
+        "id": "daily-practice",
+        "title": "Práctica Diaria",
+        "description": "Aprende a incorporar el mindfulness en tu rutina diaria",
+        "duration": "20:45",
+        "videoUrl": "https://example.com/videos/mindfulness/daily",
+        "transcript": "La práctica diaria del mindfulness es fundamental para...",
+        "order": 2
+      },
+      {
+        "id": "advanced-techniques",
+        "title": "Técnicas Avanzadas",
+        "description": "Explora técnicas avanzadas de mindfulness para profundizar tu práctica",
+        "duration": "25:15",
+        "videoUrl": "https://example.com/videos/mindfulness/advanced",
+        "transcript": "En este capítulo final, abordaremos técnicas más avanzadas...",
+        "order": 3
+      }
+    ]
+  }

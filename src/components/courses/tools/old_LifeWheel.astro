@@ -1,0 +1,277 @@
+---
+// Definimos las interfaces
+interface Section {
+  id: string;
+  title: string;
+  value: number;
+  color: string;
+}
+
+// Datos iniciales
+const defaultSections: Section[] = [
+  { id: '1', title: 'Salud', value: 5, color: '#FF6384' },
+  { id: '2', title: 'Carrera', value: 5, color: '#36A2EB' },
+  { id: '3', title: 'Finanzas', value: 5, color: '#FFCE56' },
+  { id: '4', title: 'Relaciones', value: 5, color: '#4BC0C0' },
+  { id: '5', title: 'Desarrollo Personal', value: 5, color: '#9966FF' },
+  { id: '6', title: 'Diversión', value: 5, color: '#FF9F40' },
+];
+---
+
+<div class="life-wheel bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+  <div class="mb-6">
+    <input
+      type="text"
+      id="wheel-title"
+      value="Mi Rueda de la Vida"
+      class="w-full text-xl font-bold text-center bg-transparent border-b border-gray-300 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 focus:outline-none"
+    />
+  </div>
+
+  <div class="flex justify-center mb-6 space-x-2">
+    <button
+      id="add-section"
+      class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-500 transition-colors"
+      disabled={defaultSections.length >= 12}
+    >
+      <span class="mr-2">+</span>
+      Añadir Sección
+    </button>
+    <button
+      id="remove-section"
+      class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-500 transition-colors"
+      disabled={defaultSections.length <= 3}
+    >
+      <span class="mr-2">-</span>
+      Eliminar Sección
+    </button>
+    <button
+      id="export-wheel"
+      class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-500 transition-colors"
+    >
+      <span class="mr-2">↓</span>
+      Exportar
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="relative min-h-[300px]">
+      <canvas id="life-wheel-chart"></canvas>
+    </div>
+
+    <div id="sections-container" class="space-y-4">
+      {defaultSections.map((section) => (
+        <div class="section-item p-4 border rounded-lg dark:border-gray-700" data-section-id={section.id}>
+          <div class="flex items-center gap-2 mb-2">
+            <input
+              type="text"
+              value={section.title}
+              class="section-title flex-1 bg-transparent border-b border-gray-300 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 focus:outline-none"
+            />
+            <input
+              type="color"
+              value={section.color}
+              class="section-color w-8 h-8 rounded cursor-pointer"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="range"
+              min="1"
+              max="10"
+              value={section.value}
+              class="section-value flex-1"
+            />
+            <span class="value-display text-sm text-gray-500 dark:text-gray-400 w-8 text-center">
+              {section.value}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Importamos Chart.js de forma dinámica para asegurar que solo se carga en el cliente
+  import('chart.js/auto').then((Chart) => {
+    // let sections = [...defaultSections];
+    let sections = [...Astro.props.defaultSections];
+    let chart: any = null;
+
+    function updateChart() {
+      const ctx = document.getElementById('life-wheel-chart') as HTMLCanvasElement;
+      const title = (document.getElementById('wheel-title') as HTMLInputElement).value;
+
+      if (chart) {
+        chart.destroy();
+      }
+
+      chart = new Chart.default(ctx, {
+        type: 'radar',
+        data: {
+          labels: sections.map(s => s.title),
+          datasets: [{
+            label: title,
+            data: sections.map(s => s.value),
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: sections.map(s => s.color),
+            borderWidth: 2,
+            pointBackgroundColor: sections.map(s => s.color),
+          }]
+        },
+        options: {
+          scales: {
+            r: {
+              angleLines: { display: true },
+              suggestedMin: 0,
+              suggestedMax: 10
+            }
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top'
+            }
+          },
+          maintainAspectRatio: false
+        }
+      });
+    }
+
+    function updateSectionsFromDOM() {
+      const sectionElements = document.querySelectorAll('.section-item');
+      sections = Array.from(sectionElements).map(el => ({
+        id: el.getAttribute('data-section-id'),
+        // title: el.querySelector('.section-title')?.value,
+        title: (el.querySelector('.section-title') as HTMLInputElement)?.value,
+        // value: parseInt(el.querySelector('.section-value').value),
+        value: parseInt((el.querySelector('.section-value') as HTMLInputElement)?.value),
+        // color: el.querySelector('.section-color').value
+        color: (el.querySelector('.section-color') as HTMLInputElement)?.value
+      }));
+      updateChart();
+    }
+
+    // Inicializar el gráfico
+    document.addEventListener('DOMContentLoaded', updateChart);
+
+    // Manejar cambios en el título
+    document.getElementById('wheel-title')?.addEventListener('input', updateChart);
+
+    // Manejar cambios en las secciones
+    document.getElementById('sections-container')?.addEventListener('input', (e) => {
+      if (e.target && (e.target as HTMLElement).matches('.section-title, .section-value, .section-color')) {
+        updateSectionsFromDOM();
+      }
+    });
+
+    // Añadir sección
+    document.getElementById('add-section')?.addEventListener('click', () => {
+      if (sections.length >= 12) return;
+
+      const newId = (sections.length + 1).toString();
+      const newSection = {
+        id: newId,
+        title: `Nueva Área ${newId}`,
+        value: 5,
+        color: `#${Math.floor(Math.random()*16777215).toString(16)}`
+      };
+
+      const container = document.getElementById('sections-container');
+      const sectionElement = document.createElement('div');
+      sectionElement.className = 'section-item p-4 border rounded-lg dark:border-gray-700';
+      sectionElement.setAttribute('data-section-id', newId);
+      sectionElement.innerHTML = `
+        <div class="flex items-center gap-2 mb-2">
+          <input
+            type="text"
+            value="${newSection.title}"
+            class="section-title flex-1 bg-transparent border-b border-gray-300 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 focus:outline-none"
+          />
+          <input
+            type="color"
+            value="${newSection.color}"
+            class="section-color w-8 h-8 rounded cursor-pointer"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            type="range"
+            min="1"
+            max="10"
+            value="${newSection.value}"
+            class="section-value flex-1"
+          />
+          <span class="value-display text-sm text-gray-500 dark:text-gray-400 w-8 text-center">
+            ${newSection.value}
+          </span>
+        </div>
+      `;
+      container?.appendChild(sectionElement);
+      
+      updateSectionsFromDOM();
+    });
+
+    // Eliminar sección
+    document.getElementById('remove-section')?.addEventListener('click', () => {
+      if (sections.length <= 3) return;
+      
+      const container = document.getElementById('sections-container');
+      container?.lastElementChild?.remove();
+      
+      updateSectionsFromDOM();
+    });
+
+    // Exportar
+    document.getElementById('export-wheel')?.addEventListener('click', () => {
+      const canvas = document.getElementById('life-wheel-chart') as HTMLCanvasElement;
+      const link = document.createElement('a');
+      link.download = 'rueda-de-la-vida.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Actualizar displays de valor
+    document.getElementById('sections-container')?.addEventListener('input', (e) => {
+      if (e.target && (e.target as HTMLElement).matches('.section-value')) {
+        const valueDisplay = (e.target as HTMLElement).parentElement?.querySelector('.value-display');
+        if(valueDisplay) {
+          valueDisplay.textContent = (e.target as HTMLInputElement).value;
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  input[type="range"] {
+    @apply appearance-none bg-gray-200 dark:bg-gray-700 h-2 rounded-lg;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 bg-indigo-600 rounded-full cursor-pointer;
+  }
+
+  input[type="color"] {
+    @apply appearance-none border-0 p-0 bg-transparent;
+  }
+
+  input[type="color"]::-webkit-color-swatch-wrapper {
+    @apply p-0;
+  }
+
+  input[type="color"]::-webkit-color-swatch {
+    @apply border-2 border-gray-300 dark:border-gray-600 rounded;
+  }
+
+  .life-wheel {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

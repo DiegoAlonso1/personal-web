@@ -1,0 +1,35 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="toc">
+  <ul class="space-y-2 text-sm">
+    {headings.map(heading => (
+      <li class={`toc-item depth-${heading.depth}`}>
+        <a
+          href={`#${heading.slug}`}
+          class="inline-block py-1 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          {heading.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .toc-item {
+    @apply transition-colors;
+  }
+  .depth-2 { @apply ml-0; }
+  .depth-3 { @apply ml-4; }
+  .depth-4 { @apply ml-8; }
+  .depth-5 { @apply ml-12; }
+  .depth-6 { @apply ml-16; }
+</style>

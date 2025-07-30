@@ -1,0 +1,30 @@
+---
+interface Props {
+  videoUrl: string;
+  title: string;
+}
+
+const { videoUrl, title } = Astro.props;
+---
+
+<div class="aspect-w-16 aspect-h-9 bg-gray-800 rounded-lg overflow-hidden">
+  <iframe
+    src={videoUrl}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    class="w-full h-full"
+  >
+  </iframe>
+</div>
+
+  <!-- <iframe 
+    width="560" 
+    height="315" 
+    src="https://www.youtube.com/embed/Ncoq7YN_K4w?si=1jbYR5bPbxbww4fz" 
+    title="YouTube video player" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    referrerpolicy="strict-origin-when-cross-origin" 
+    allowfullscreen
+    ></iframe> -->

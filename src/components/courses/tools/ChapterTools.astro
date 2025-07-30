@@ -1,0 +1,45 @@
+---
+import LifeWheel from './LifeWheel.astro';
+
+interface Tool {
+  type: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  tools: Tool[];
+}
+
+const { tools } = Astro.props;
+
+// Mapeo de tipos de herramientas a componentes
+const toolComponents = {
+  'life-wheel': LifeWheel,
+  // Aquí puedes agregar más herramientas en el futuro
+};
+---
+
+{tools.length > 0 && (
+  <div class="space-y-8">
+    {tools.map((tool) => {
+      const ToolComponent = toolComponents[tool.type as keyof typeof toolComponents];
+      
+      if (!ToolComponent) {
+        return null;
+      }
+
+      return (
+        <div class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+            Herramienta: {tool.title}
+          </h2>
+          <p class="text-gray-600 dark:text-gray-300 mb-8">
+            {tool.description}
+          </p>
+          <ToolComponent />
+        </div>
+      );
+    })}
+  </div>
+)}

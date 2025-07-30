@@ -1,0 +1,98 @@
+---
+const menuItems = [
+  { text: "Inicio", href: "/#" },
+  { text: "Habilidades", href: "/#skills" },
+  { text: "Proyectos", href: "/#projects" },
+  { text: "Blog", href: "/blog" },
+  { text: "Cursos", href: "/courses" },
+  { text: "Contacto", href: "/#contact" },
+];
+---
+
+<header class="fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Logo/Nombre -->
+      <div class="flex-shrink-0">
+        <a href="/" class="text-xl font-bold text-gray-900 dark:text-white">
+          Diego Alonso Olivera
+        </a>
+      </div>
+
+      <!-- Menú móvil -->
+      <div class="md:hidden">
+        <button
+          type="button"
+          class="inline-flex items-center justify-center rounded-md p-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          id="mobile-menu-button"
+        >
+          <span class="sr-only">Abrir menú principal</span>
+          <svg
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menú desktop -->
+      <div class="hidden md:flex md:items-center md:space-x-6">
+        {
+          menuItems.map((item) => (
+            <a
+              href={item.href}
+              class="text-base font-medium text-gray-700 dark:text-gray-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            >
+              {item.text}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Menú móvil expandido -->
+    <div class="hidden md:hidden" id="mobile-menu">
+      <div class="space-y-1 px-2 pb-3 pt-2">
+        {
+          menuItems.map((item) => (
+            <a
+              href={item.href}
+              class="block rounded-md px-3 py-2 text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            >
+              {item.text}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Manejo del menú móvil
+  const button = document.querySelector('#mobile-menu-button');
+  const menu = document.querySelector('#mobile-menu');
+
+  button?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+
+  // Cerrar menú al hacer click en un enlace
+  const menuLinks = menu?.querySelectorAll('a');
+  menuLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+    });
+  });
+</script>

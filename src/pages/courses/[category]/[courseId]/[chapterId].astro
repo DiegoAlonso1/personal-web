@@ -1,0 +1,77 @@
+---
+import CourseLayout from '../../../../layouts/CourseLayout.astro';
+import VideoPlayer from '../../../../components/courses/VideoPlayer.astro';
+// import mindfulnessCourse from '../../../../data/courses/personal-development/mindfulness-course.json';
+import introductionToPersonalGrowthCourse from '../../../../data/courses/personal-development/introduction-to-personal-growth-course.json';
+import BackButton from '../../../../components/courses/BackButton.astro';
+import ChapterTools from '../../../../components/courses/tools/ChapterTools.astro';
+
+export function getStaticPaths() {
+  // Generar rutas para cada capítulo del curso
+  // const paths = mindfulnessCourse.chapters.map(chapter => ({
+  //   params: {
+  //     category: 'personal-development',
+  //     courseId: 'mindfulness-course',
+  //     chapterId: chapter.id
+  //   },
+  //   props: { 
+  //     course: mindfulnessCourse,
+  //     chapter: chapter
+  //   }
+  // }));
+  const paths = introductionToPersonalGrowthCourse.chapters.map(chapter => ({
+    params: {
+      category: 'personal-development',
+      // courseId: 'mindfulness-course',
+      courseId: 'introduction-to-personal-growth',
+      chapterId: chapter.id
+    },
+    props: { 
+      course: introductionToPersonalGrowthCourse,
+      chapter: chapter
+    }
+  }));
+
+  return paths;
+}
+
+const { course, chapter } = Astro.props;
+---
+
+<CourseLayout
+  title={`${chapter.title} - ${course.title}`}
+  description={chapter.description}
+  course={course}
+  currentChapter={chapter}
+>
+  <BackButton 
+  href={`/courses/${course.category}/${course.id}`} 
+  label="Volver al curso" 
+  />
+  <div class="space-y-8">
+    <VideoPlayer videoUrl={chapter.videoUrl} title={chapter.title} />
+    
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8">
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+        {chapter.title}
+      </h1>
+      <p class="text-gray-600 dark:text-gray-300 mb-8">
+        {chapter.description}
+      </p>
+      
+      {chapter.transcript != null ? 
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+        Transcripción
+      </h2>
+      <div class="prose dark:prose-invert max-w-none">
+        {chapter.transcript}
+      </div>
+      : ''}
+
+      <ChapterTools tools={chapter.tools || []} />
+      
+      <!-- Slot para contenido adicional específico del capítulo -->
+      <!-- <slot /> -->
+    </div>
+  </div>
+</CourseLayout>

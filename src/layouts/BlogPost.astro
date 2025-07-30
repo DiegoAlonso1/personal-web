@@ -1,0 +1,237 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { formatDate } from '../utils/dates';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, image, tags, theme } = post.data;
+const { Content, headings } = await post.render();
+---
+
+<Layout title={title} description={description}>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8 text-center">
+      {image && (
+        <Image
+          src={image || "/placeholder.svg"}
+          alt={title}
+          width={1200}
+          height={630}
+          class="rounded-lg mb-8 mx-auto"
+        />
+      )}
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+        {title}
+      </h1>
+      <div class="flex items-center justify-center gap-x-4 text-sm text-gray-600 dark:text-gray-400">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && (
+          <>
+            <span class="text-gray-400 dark:text-gray-600">•</span>
+            <span>
+              Actualizado el {formatDate(updatedDate)}
+            </span>
+          </>
+        )}
+        <span class="text-gray-400 dark:text-gray-600">•</span>
+        <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-gray-800 dark:text-gray-200">
+          {theme}
+        </span>
+      </div>
+      <div class="mt-4 flex items-center justify-center gap-x-4">
+        <Image
+          src={author.avatar || "/placeholder.svg"}
+          alt={author.fullName}
+          width={40}
+          height={40}
+          class="rounded-full"
+        />
+        <div class="text-sm">
+          <p class="font-medium text-gray-900 dark:text-gray-100">
+            {author.fullName}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_250px]">
+      <div class="prose prose-lg dark:prose-invert max-w-none
+        prose-headings:scroll-mt-20 prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-gray-100
+        prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h4:text-xl prose-h5:text-lg prose-h6:text-base
+        prose-p:text-gray-700 dark:prose-p:text-gray-300
+        prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline
+        prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-strong:font-bold
+        prose-em:text-gray-800 dark:prose-em:text-gray-200
+        prose-code:text-indigo-600 dark:prose-code:text-indigo-400 prose-code:bg-indigo-50 dark:prose-code:bg-indigo-900/20 prose-code:px-1 prose-code:py-0.5 prose-code:rounded
+        prose-pre:bg-gray-900 dark:prose-pre:bg-gray-800 prose-pre:text-gray-100 dark:prose-pre:text-gray-200
+        prose-blockquote:text-gray-700 dark:prose-blockquote:text-gray-300 prose-blockquote:border-l-indigo-600 dark:prose-blockquote:border-l-indigo-400
+        prose-ul:list-disc prose-ol:list-decimal
+        prose-li:text-gray-700 dark:prose-li:text-gray-300
+        prose-table:border-collapse
+        prose-th:border prose-th:border-gray-300 dark:prose-th:border-gray-700 prose-th:bg-gray-100 dark:prose-th:bg-gray-800 prose-th:p-2
+        prose-td:border prose-td:border-gray-300 dark:prose-td:border-gray-700 prose-td:p-2
+        prose-img:rounded-lg prose-img:shadow-md
+        prose-hr:border-gray-300 dark:prose-hr:border-gray-700"
+      >
+        <Content />
+      </div>
+      
+      <aside class="hidden lg:block">
+        <div class="sticky top-20 space-y-8">
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Contenido
+            </h2>
+            <TableOfContents headings={headings} />
+          </div>
+          
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Tags
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {tags.map((tag:any) => (
+                <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  /* Estilos adicionales para elementos específicos dentro del contenido */
+  :global(.prose pre) {
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  :global(.prose code:not(pre code)) {
+    font-weight: 500;
+  }
+
+  :global(.prose blockquote) {
+    font-style: italic;
+    padding-left: 1.25rem;
+    border-left-width: 4px;
+  }
+
+  :global(.prose figure) {
+    margin: 2rem 0;
+  }
+
+  :global(.prose figcaption) {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--tw-prose-captions);
+    margin-top: 0.5rem;
+  }
+
+  :global(.prose hr) {
+    margin: 3rem 0;
+  }
+</style>
+
+
+<!-- ---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from './Layout.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { formatDate } from '../utils/dates';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, image, tags, theme } = post.data;
+const { Content, headings } = await post.render();
+---
+
+<Layout title={title} description={description}>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-8 text-center">
+      {image && (
+        <Image
+          src={image || "/placeholder.svg"}
+          alt={title}
+          width={1200}
+          height={630}
+          class="rounded-lg mb-8 mx-auto"
+        />
+      )}
+      <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+        {title}
+      </h1>
+      <div class="flex items-center justify-center gap-x-4 text-sm text-gray-600 dark:text-gray-400">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && (
+          <>
+            <span class="text-gray-400 dark:text-gray-600">•</span>
+            <span>
+              Actualizado el {formatDate(updatedDate)}
+            </span>
+          </>
+        )}
+        <span class="text-gray-400 dark:text-gray-600">•</span>
+        <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-gray-800 dark:text-gray-200">
+          {theme}
+        </span>
+      </div>
+      <div class="mt-4 flex items-center justify-center gap-x-4">
+        <Image
+          src={author.avatar || "/placeholder.svg"}
+          alt={author.fullName}
+          width={40}
+          height={40}
+          class="rounded-full"
+        />
+        <div class="text-sm">
+          <p class="font-medium text-gray-900 dark:text-gray-100">
+            {author.fullName}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_250px]">
+      <div class="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-20">
+        <Content />
+      </div>
+      
+      <aside class="hidden lg:block">
+        <div class="sticky top-20">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+            Contenido
+          </h2>
+          <TableOfContents headings={headings} />
+          
+          <div class="mt-8">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Tags
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {tags.map(tag => (
+                <span class="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout> -->

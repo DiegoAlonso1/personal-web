@@ -1,0 +1,61 @@
+{
+  "id": "introduction-to-personal-growth",
+  "title": "Introducción al Crecimiento Personal",
+  "description": "Este curso es tu primer paso hacia la mejor versión de ti mismo. 🌟 Diseñado para principiantes, descubrirás herramientas prácticas y sencillas para empezar a transformar tu vida desde hoy.",
+  "chaptersCount": 4,
+  "thumbnailImage": "/courses/mindfulness/thumbnail.jpg",
+  "coverImage": "/courses/mindfulness/cover.jpg",
+  "category": "personal-development",
+  "chapters": [
+    {
+      "id": "introduction",
+      "title": "Introducción al crecimiento personal",
+      "description": "¡Bienvenidos al primer video de este curso de introducción al crecimiento personal! En este video, exploraremos qué es el crecimiento personal y cómo puede transformar tu vida, además de ofrecerte un ejercicio práctico con la Rueda de la Vida para evaluar las áreas clave de tu vida. Este es el primer paso para diseñar una vida con propósito y equilibrio. No necesitas experiencia previa, solo el deseo de crecer. El reto del video es evaluar tu vida y tomar una acción pequeña pero significativa para mejorar un área importante.",
+      "duration": "04:08",
+      "videoUrl": "https://www.youtube.com/embed/Ncoq7YN_K4w?si=1jbYR5bPbxbww4fz",
+      "transcript": null,
+      "order": 1,
+      "active": true,
+      "tools": [
+        {
+          "type": "life-wheel",
+          "title": "Rueda de la Vida",
+          "description": "Utiliza esta herramienta para evaluar y visualizar diferentes áreas de tu vida."
+        }
+      ]
+    },
+    {
+      "id": "mindset",
+      "title": "El poder de la mente y cómo transformar tu vida",
+      "description": "Descubre cómo tu mentalidad puede transformar tu vida en este segundo video del curso \"Introducción al crecimiento personal\". Aprenderás a identificar la diferencia entre una mentalidad fija y de crecimiento, superar creencias limitantes y reescribirlas con afirmaciones positivas que te impulsen hacia tus metas. ¡Empieza hoy a cambiar tu forma de pensar y avanzar hacia tu mejor versión!",
+      "duration": "03:58",
+      "videoUrl": "https://www.youtube.com/embed/8rDkSz7nFFI?si=KX1XCoqS4mwdviHI",
+      "transcript": null,
+      "order": 2,
+      "active": true,
+      "tools": []
+    },
+    {
+      "id": "advanced-techniques",
+      "title": "Hábitos y acciones que transforman",
+      "description": "",
+      "duration": "05:30",
+      "videoUrl": "",
+      "transcript": null,
+      "order": 3,
+      "active": false,
+      "tools": []
+    },
+    {
+      "id": "advanced-techniques",
+      "title": "Diseñando tu mejor versión",
+      "description": "",
+      "duration": "05:02",
+      "videoUrl": "",
+      "transcript": null,
+      "order": 4,
+      "active": false,
+      "tools": []
+    }
+  ]
+}
