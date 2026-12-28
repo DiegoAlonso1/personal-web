@@ -25,11 +25,12 @@ const { headings } = Astro.props;
 
 <style>
   .toc-item {
-    @apply transition-colors;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
   }
-  .depth-2 { @apply ml-0; }
-  .depth-3 { @apply ml-4; }
-  .depth-4 { @apply ml-8; }
-  .depth-5 { @apply ml-12; }
-  .depth-6 { @apply ml-16; }
+  .depth-2 { margin-left: 0; }
+  .depth-3 { margin-left: 1rem; }
+  .depth-4 { margin-left: 2rem; }
+  .depth-5 { margin-left: 3rem; }
+  .depth-6 { margin-left: 4rem; }
 </style>

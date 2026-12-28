@@ -1,37 +1,40 @@
 ---
-const contactInfo = {
-  email: 'diegoalonso-olivera@hotmail.com',
-  phone: '+51 996999489',
-  linkedin: 'linkedin.com/in/diegoalonsoolivera',
-  github: 'github.com/DiegoAlonso1'
-};
+import { siteProfile } from '../data/portfolio';
+
+const contactItems = [
+  { key: 'email', value: siteProfile.email, href: `mailto:${siteProfile.email}` },
+  { key: 'phone', value: siteProfile.phone, href: `tel:${siteProfile.phone.replace(/\s+/g, '')}` },
+  { key: 'linkedin', value: siteProfile.linkedin, href: `https://${siteProfile.linkedin}` },
+  { key: 'github', value: siteProfile.github, href: `https://${siteProfile.github}` },
+] as const;
 ---
 
-<section id="contact" class="py-16 sm:py-20">
+<section id="contact" class="py-16 sm:py-20 scroll-mt-16">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl text-center mb-16">
+    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl text-center mb-16">
       Contacto
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <div class="space-y-8">
-        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+        <h3 class="text-xl font-semibold text-white">
           ¡Hablemos!
         </h3>
-        <p class="text-gray-600 dark:text-gray-300">
+        <p class="text-gray-300 leading-relaxed">
           Estoy interesado en oportunidades de desarrollo de software. Si tienes alguna pregunta o propuesta, no dudes en contactarme.
         </p>
         <div class="space-y-4">
           {
-            Object.entries(contactInfo).map(([key, value]) => (
-              <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center">
+            contactItems.map((item) => (
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-full bg-indigo-900 flex items-center justify-center">
                   <svg
-                    class="w-5 h-5 text-indigo-600 dark:text-indigo-300"
+                    class="w-5 h-5 text-indigo-300"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
-                    {key === 'email' && (
+                    {item.key === 'email' && (
                       <path
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -39,7 +42,7 @@ const contactInfo = {
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                       />
                     )}
-                    {key === 'phone' && (
+                    {item.key === 'phone' && (
                       <path
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -47,7 +50,7 @@ const contactInfo = {
                         d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                       />
                     )}
-                    {(key === 'linkedin' || key === 'github') && (
+                    {(item.key === 'linkedin' || item.key === 'github') && (
                       <path
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -58,131 +61,130 @@ const contactInfo = {
                   </svg>
                 </div>
                 <a
-                  href={
-                    key === 'email'
-                      ? `mailto:${value}`
-                      : key === 'phone'
-                      ? `tel:${value}`
-                      : `https://${value}`
-                  }
-                  class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                  target={key !== 'phone' ? '_blank' : undefined}
-                  rel={key !== 'phone' ? 'noopener noreferrer' : undefined}
+                  href={item.href}
+                  class="text-sm sm:text-base text-gray-300 hover:text-indigo-400 transition-colors [overflow-wrap:anywhere] min-w-0"
+                  target={item.key !== 'phone' && item.key !== 'email' ? '_blank' : undefined}
+                  rel={item.key !== 'phone' && item.key !== 'email' ? 'noopener noreferrer' : undefined}
                 >
-                  {value}
+                  {item.value}
                 </a>
               </div>
             ))
           }
         </div>
       </div>
-      <form id="contactForm" class="space-y-6" action="https://formspree.io/f/xzzzoqwp" method="POST">
-      
-        <div>
-          <label
-            for="name"
-            class="block text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            Nombre
-          </label>
-          <input
-            type="text"
-            name="name"
-            id="name"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-            required
-          />
-        </div>
-        <div>
-          <label
-            for="email"
-            class="block text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            id="email"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-            required
-          />
-        </div>
-        <div>
-          <label
-            for="message"
-            class="block text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            Mensaje
-          </label>
-          <textarea
-            name="message"
-            id="message"
-            rows="4"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-            required
-          />
-        </div>
-        <button
-          type="submit"
-          class="w-full rounded-md bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-colors"
+
+      <div>
+        <form
+          id="contactForm"
+          class="space-y-6"
+          action={siteProfile.formspreeAction}
+          method="POST"
         >
-          Enviar mensaje
-        </button>
-      </form>
-      <div id="form-message" style="display: none;" class="text-green-500">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-300">
+              Nombre
+            </label>
+            <input
+              type="text"
+              name="name"
+              id="name"
+              autocomplete="name"
+              class="mt-1 block w-full rounded-md border border-gray-600 bg-gray-700 px-3 py-2.5 text-base text-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none"
+              required
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-300">
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              class="mt-1 block w-full rounded-md border border-gray-600 bg-gray-700 px-3 py-2.5 text-base text-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none"
+              required
+            />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-300">
+              Mensaje
+            </label>
+            <textarea
+              name="message"
+              id="message"
+              rows="4"
+              class="mt-1 block w-full rounded-md border border-gray-600 bg-gray-700 px-3 py-2.5 text-base text-white shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40 focus:outline-none"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            id="contactSubmitBtn"
+            class="w-full rounded-md bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 transition-colors cursor-pointer"
+          >
+            Enviar mensaje
+          </button>
+          <p
+            id="form-message"
+            role="status"
+            aria-live="polite"
+            class="text-sm font-medium min-h-5"
+          ></p>
+        </form>
       </div>
     </div>
   </div>
 </section>
+
 <script>
-  const form = document.getElementById('contactForm') as HTMLFormElement;
-  const formMessage = document.getElementById('form-message') as HTMLElement;
+  function initContactForm() {
+    const form = document.getElementById('contactForm') as HTMLFormElement | null;
+    const formMessage = document.getElementById('form-message');
+    const submitBtn = document.getElementById('contactSubmitBtn') as HTMLButtonElement | null;
+    if (!form || !formMessage || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
 
-  if (form && formMessage) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault(); // Prevent default form submission
+    let hideTimer: number | undefined;
 
-      const formData = new FormData(form);
+    const showFeedback = (text: string, isError: boolean) => {
+      if (hideTimer) window.clearTimeout(hideTimer);
+      formMessage.textContent = text;
+      formMessage.classList.toggle('text-green-400', !isError);
+      formMessage.classList.toggle('text-red-400', isError);
+      hideTimer = window.setTimeout(() => {
+        formMessage.textContent = '';
+      }, 6000);
+    };
 
-      fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      })
-        .then(response => {
-          if (response.ok) {
-            form.reset();
-            formMessage.textContent = '¡Gracias por tu mensaje! Te responderé pronto.';
-            formMessage.style.display = 'block';
-            setTimeout(() => {
-              formMessage.style.display = 'none';
-            }, 5000);
-          } else {
-            // response.json().then(data => {
-            //   if (Object.hasOwn(data, 'errors')) {
-            //     formMessage.textContent = data["errors"].map(error => error["message"]).join(", ")
-            //   } else {
-            //     formMessage.textContent = "Oops! There was a problem submitting your form"
-            //   }
-            // });
-            // formMessage.style.display = 'block';
-            formMessage.textContent = 'Hubo un error al enviar el mensaje. Inténtalo de nuevo más tarde.';
-            formMessage.style.display = 'block';
-            setTimeout(() => {
-              formMessage.style.display = 'none';
-            }, 5000);
-          }
-        })
-        .catch(error => {
-          formMessage.textContent = 'Hubo un error al enviar el mensaje. Inténtalo de nuevo más tarde.';
-            formMessage.style.display = 'block';
-            setTimeout(() => {
-              formMessage.style.display = 'none';
-            }, 5000);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
         });
+
+        if (response.ok) {
+          form.reset();
+          showFeedback('¡Gracias por tu mensaje! Te responderé pronto.', false);
+        } else {
+          showFeedback('Hubo un error al enviar el mensaje. Inténtalo de nuevo más tarde.', true);
+        }
+      } catch {
+        showFeedback('Hubo un error al enviar el mensaje. Inténtalo de nuevo más tarde.', true);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
+
+  document.addEventListener('astro:page-load', initContactForm);
 </script>

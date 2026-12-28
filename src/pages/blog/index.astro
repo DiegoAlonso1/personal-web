@@ -7,8 +7,6 @@ const posts = await getCollection('blog', ({ data }: any) => {
   return import.meta.env.PROD ? !data.draft : true;
 });
 
-console.log(posts)
-
 const sortedPosts = posts.sort((a: any, b: any) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featuredPosts = sortedPosts.filter((post: any) => post.data.featured);
 ---
