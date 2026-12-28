@@ -8,21 +8,21 @@ import { projects } from '../data/portfolio';
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">
       Proyectos destacados
     </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
       {
-        projects.map((project) => (
+        projects.map((project, index) => (
           <article class="group bg-[#2a2a2a] rounded-lg overflow-hidden shadow-lg flex flex-col">
-            <div class="relative bg-white overflow-hidden">
+            <div class="relative bg-gray-900 overflow-hidden">
               <Image
                 src={project.image}
                 alt={project.title}
-                width={760}
-                height={384}
+                width={960}
+                height={540}
                 quality={85}
                 loading="lazy"
-                class="w-full h-48 object-cover transition-opacity duration-300 group-hover:opacity-40 group-focus-within:opacity-40"
+                class="w-full h-56 object-cover transition-opacity duration-300 group-hover:opacity-40 group-focus-within:opacity-40"
               />
-              <div class="tech-overlay absolute bottom-0 left-0 w-full p-2 flex items-center justify-start gap-2 bg-gradient-to-t from-black/75 via-black/40 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
+              <div class="tech-overlay absolute bottom-0 left-0 w-full p-2.5 flex items-center justify-start gap-2 bg-gradient-to-t from-black/80 via-black/45 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                 {project.techs.map((tech) => (
                   <img
                     src={tech.icon}
@@ -38,35 +38,57 @@ import { projects } from '../data/portfolio';
               </div>
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-2">{project.title}</h3>
-              <p class="text-gray-400 text-sm mb-4 flex-1 leading-relaxed">
+              <div class="flex items-baseline justify-between gap-2 mb-2">
+                <h3 class="text-xl font-semibold">{project.title}</h3>
+                {project.period && (
+                  <span class="text-xs text-gray-400 shrink-0">{project.period}</span>
+                )}
+              </div>
+              <p class="text-gray-300 text-sm mb-5 flex-1 leading-relaxed">
                 {project.description}
               </p>
-              <div class="flex justify-between items-center pt-2">
-                <button
-                  type="button"
-                  data-youtube-link={project.youtubeUrl}
-                  data-project-title={project.title}
-                  class="open-video-popup inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 px-4 rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                >
-                  Ver más
-                </button>
-                <a
-                  href={project.githubUrl}
-                  class="text-gray-400 hover:text-gray-200 transition-colors p-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`Ver repositorio de ${project.title} en GitHub`}
-                  aria-label={`Ver repositorio de ${project.title} en GitHub`}
-                >
-                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M12 2C6.477 2 2 6.463 2 11.97c0 4.404 2.865 8.14 6.839 9.458.5.092.682-.216.682-.48 0-.236-.008-.864-.013-1.695-2.782.602-3.369-1.337-3.369-1.337-.454-1.151-1.11-1.458-1.11-1.458-.908-.618.069-.606.069-.606 1.003.07 1.531 1.027 1.531 1.027.892 1.524 2.341 1.084 2.91.828.092-.643.35-1.083.636-1.332-2.22-.251-4.555-1.107-4.555-4.927 0-1.088.39-1.979 1.029-2.675-.103-.252-.446-1.266.098-2.638 0 0 .84-.268 2.75 1.022A9.607 9.607 0 0112 6.82c.85.004 1.705.114 2.504.336 1.909-1.29 2.747-1.022 2.747-1.022.546 1.372.203 2.386.1 2.638.64.696 1.028 1.587 1.028 2.675 0 3.83-2.339 4.673-4.566 4.92.359.307.678.915.678 1.846 0 1.332-.012 2.407-.012 2.734 0 .267.18.577.688.48C19.137 20.107 22 16.373 22 11.969 22 6.463 17.522 2 12 2z"
-                    />
-                  </svg>
-                </a>
+              <div class="flex justify-between items-center pt-2 gap-3">
+                {project.youtubeUrl ? (
+                  <button
+                    type="button"
+                    data-youtube-link={project.youtubeUrl}
+                    data-project-title={project.title}
+                    class="open-video-popup inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 px-4 rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Ver más
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-details-index={index}
+                    class="open-details-popup inline-block bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 px-4 rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                  >
+                    Ver arquitectura
+                  </button>
+                )}
+
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    class="text-gray-400 hover:text-gray-200 transition-colors p-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Ver repositorio de ${project.title} en GitHub`}
+                    aria-label={`Ver repositorio de ${project.title} en GitHub`}
+                  >
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M12 2C6.477 2 2 6.463 2 11.97c0 4.404 2.865 8.14 6.839 9.458.5.092.682-.216.682-.48 0-.236-.008-.864-.013-1.695-2.782.602-3.369-1.337-3.369-1.337-.454-1.151-1.11-1.458-1.11-1.458-.908-.618.069-.606.069-.606 1.003.07 1.531 1.027 1.531 1.027.892 1.524 2.341 1.084 2.91.828.092-.643.35-1.083.636-1.332-2.22-.251-4.555-1.107-4.555-4.927 0-1.088.39-1.979 1.029-2.675-.103-.252-.446-1.266.098-2.638 0 0 .84-.268 2.75 1.022A9.607 9.607 0 0112 6.82c.85.004 1.705.114 2.504.336 1.909-1.29 2.747-1.022 2.747-1.022.546 1.372.203 2.386.1 2.638.64.696 1.028 1.587 1.028 2.675 0 3.83-2.339 4.673-4.566 4.92.359.307.678.915.678 1.846 0 1.332-.012 2.407-.012 2.734 0 .267.18.577.688.48C19.137 20.107 22 16.373 22 11.969 22 6.463 17.522 2 12 2z"
+                      />
+                    </svg>
+                  </a>
+                ) : (
+                  <span class="text-xs text-gray-400 border border-gray-600 rounded-full px-2.5 py-1">
+                    Producción privada
+                  </span>
+                )}
               </div>
             </div>
           </article>
@@ -76,6 +98,7 @@ import { projects } from '../data/portfolio';
   </div>
 </section>
 
+<!-- Modal de video (YouTube) -->
 <dialog
   id="video-popup"
   class="video-dialog m-auto w-[calc(100%-2rem)] max-w-3xl bg-transparent p-0 overflow-visible"
@@ -104,50 +127,112 @@ import { projects } from '../data/portfolio';
   </div>
 </dialog>
 
+<!-- Modales de arquitectura (proyectos sin video público) -->
+{
+  projects.map((project, index) =>
+    project.highlights ? (
+      <dialog
+        id={`details-popup-${index}`}
+        class="video-dialog m-auto w-[calc(100%-2rem)] max-w-2xl bg-transparent p-0 overflow-visible"
+        aria-labelledby={`details-title-${index}`}
+      >
+        <div class="bg-[#1f2937] border border-gray-700 rounded-xl shadow-2xl relative w-full p-6 sm:p-8 text-left max-h-[85vh] overflow-y-auto">
+          <button
+            type="button"
+            class="close-details-popup absolute top-4 right-4 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-full h-8 w-8 flex items-center justify-center text-xl font-bold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Cerrar detalles"
+          >
+            &times;
+          </button>
+          <p class="text-xs font-medium uppercase tracking-wider text-[#0ef] mb-1">
+            Arquitectura y capacidades · {project.period}
+          </p>
+          <h3 id={`details-title-${index}`} class="text-2xl font-bold text-white pr-10 mb-3">
+            {project.title}
+          </h3>
+          {project.detailsSummary && (
+            <p class="text-sm text-gray-300 leading-relaxed mb-5">
+              {project.detailsSummary}
+            </p>
+          )}
+          <ul class="space-y-3 mb-6 list-none p-0">
+            {project.highlights.map((item) => (
+              <li class="bg-gray-900/70 border border-gray-700/80 rounded-lg p-3.5">
+                <p class="text-sm font-semibold text-white mb-0.5">{item.label}</p>
+                <p class="text-sm text-gray-300 leading-relaxed">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+          {project.stackNote && (
+            <div class="border-t border-gray-700 pt-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                Stack completo
+              </p>
+              <p class="text-xs text-gray-300 leading-relaxed">{project.stackNote}</p>
+            </div>
+          )}
+        </div>
+      </dialog>
+    ) : null
+  )
+}
+
 <script>
   function getYouTubeId(url: string): string | null {
     const match = url.match(/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
     return match && match[2].length === 11 ? match[2] : null;
   }
 
-  function initVideoDialog() {
-    const dialog = document.getElementById('video-popup') as HTMLDialogElement | null;
-    const closeBtn = document.getElementById('close-popup');
+  function initProjectDialogs() {
+    // Video modal
+    const videoDialog = document.getElementById('video-popup') as HTMLDialogElement | null;
+    const closeVideoBtn = document.getElementById('close-popup');
     const iframe = document.getElementById('video-iframe') as HTMLIFrameElement | null;
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.open-video-popup');
 
-    if (!dialog || !iframe || dialog.dataset.bound === 'true') return;
-    dialog.dataset.bound = 'true';
+    if (videoDialog && iframe && videoDialog.dataset.bound !== 'true') {
+      videoDialog.dataset.bound = 'true';
+      let lastVideoTrigger: HTMLButtonElement | null = null;
 
-    let lastTrigger: HTMLButtonElement | null = null;
+      document.querySelectorAll<HTMLButtonElement>('.open-video-popup').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.youtubeLink;
+          const title = btn.dataset.projectTitle ?? 'proyecto';
+          const videoId = url ? getYouTubeId(url) : null;
+          if (!videoId) return;
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const url = btn.dataset.youtubeLink;
-        const title = btn.dataset.projectTitle ?? 'proyecto';
-        const videoId = url ? getYouTubeId(url) : null;
-        if (!videoId) return;
-
-        lastTrigger = btn;
-        iframe.title = `Video demostrativo de ${title}`;
-        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-        dialog.showModal();
+          lastVideoTrigger = btn;
+          iframe.title = `Video demostrativo de ${title}`;
+          iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+          videoDialog.showModal();
+        });
       });
-    });
 
-    closeBtn?.addEventListener('click', () => dialog.close());
+      closeVideoBtn?.addEventListener('click', () => videoDialog.close());
+      videoDialog.addEventListener('click', (e) => {
+        if (e.target === videoDialog) videoDialog.close();
+      });
+      videoDialog.addEventListener('close', () => {
+        iframe.src = '';
+        lastVideoTrigger?.focus();
+      });
+    }
 
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) {
-        dialog.close();
-      }
-    });
+    // Details / architecture modals
+    document.querySelectorAll<HTMLButtonElement>('.open-details-popup').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      const idx = btn.dataset.detailsIndex;
+      const dialog = document.getElementById(`details-popup-${idx}`) as HTMLDialogElement | null;
+      if (!dialog) return;
 
-    dialog.addEventListener('close', () => {
-      iframe.src = '';
-      lastTrigger?.focus();
+      btn.addEventListener('click', () => dialog.showModal());
+      dialog.querySelector('.close-details-popup')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => btn.focus());
     });
   }
 
-  document.addEventListener('astro:page-load', initVideoDialog);
+  document.addEventListener('astro:page-load', initProjectDialogs);
 </script>

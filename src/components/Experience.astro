@@ -15,14 +15,26 @@ import { experiences } from '../data/portfolio';
               class="absolute w-4 h-4 bg-blue-600 rounded-full -left-[9px] top-1.5"
               aria-hidden="true"
             />
-            <p class="text-gray-400 text-base">{exp.role}</p>
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between my-2 md:my-0 gap-1">
-              <h3 class="text-xl font-semibold md:mb-2">{exp.company}</h3>
-              <time class="text-gray-300 text-sm md:text-base">{exp.period}</time>
+            <p class="text-gray-300 text-base font-medium">{exp.role}</p>
+            <div class="flex flex-col md:flex-row md:items-baseline md:justify-between my-1.5 gap-1">
+              <h3 class="text-xl font-semibold text-white">{exp.company}</h3>
+              <time class="text-gray-300 text-sm shrink-0">{exp.period}</time>
             </div>
+            {exp.location && (
+              <p class="text-xs text-gray-400 mb-3">{exp.location}</p>
+            )}
             <p class="text-gray-400 text-base leading-relaxed">
               {exp.description}
             </p>
+            {exp.tags && exp.tags.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-2 list-none p-0" aria-label={`Tecnologías usadas en ${exp.company}`}>
+                {exp.tags.map((tag) => (
+                  <li class="px-2.5 py-1 text-xs font-medium bg-gray-800 text-gray-200 border border-gray-700 rounded-full">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))
       }

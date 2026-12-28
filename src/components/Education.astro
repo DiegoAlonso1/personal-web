@@ -1,0 +1,74 @@
+---
+import { certifications, education } from '../data/portfolio';
+---
+
+<section id="education" class="text-white py-16 scroll-mt-16">
+  <div class="container mx-auto px-4 max-w-5xl">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-10">
+      Formación y certificaciones
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="md:col-span-2 bg-[#2a2a2a] rounded-lg p-6 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider text-[#0ef] mb-1">
+          Educación universitaria
+        </p>
+        <h3 class="text-xl font-semibold text-white mb-1">
+          {education.degree}
+        </h3>
+        <p class="text-gray-300 font-medium mb-2">
+          {education.institution}
+        </p>
+        <p class="text-sm text-gray-400 mb-3">
+          {education.period} · {education.location}
+        </p>
+        <p class="text-sm text-gray-300 leading-relaxed">
+          {education.details}
+        </p>
+      </div>
+
+      <div class="bg-[#2a2a2a] rounded-lg p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-[#0ef] mb-1">
+            Idiomas
+          </p>
+          <ul class="mt-3 space-y-3 list-none p-0">
+            {education.languages.map((lang) => (
+              <li>
+                <p class="text-base font-semibold text-white">{lang.name}</p>
+                <p class="text-sm text-gray-400">{lang.level}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {
+        certifications.map((cert) => (
+          <article class="bg-[#2a2a2a] rounded-lg p-4 flex flex-col justify-between gap-3 border border-gray-800 hover:border-gray-700 transition-colors">
+            <div>
+              <p class="text-xs text-gray-400 mb-1">{cert.date}</p>
+              <h3 class="text-sm font-semibold text-white leading-snug mb-1">
+                {cert.title}
+              </h3>
+              <p class="text-xs text-gray-400">{cert.issuer}</p>
+            </div>
+            {cert.url && (
+              <a
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 rounded w-fit"
+              >
+                Ver credencial
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
